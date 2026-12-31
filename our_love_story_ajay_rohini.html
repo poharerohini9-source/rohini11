@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Story ❤️</title>
+<style>
+:root{--pink:#fae7eb;--rose:#b51f3a;--wine:#64152a;--muted:#9a737b;--line:#ead0d7}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(145deg,#fcecef,#f8dfe6);font-family:Arial,sans-serif;color:var(--wine);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;max-width:760px;margin:auto}
+.brand{font-family:Georgia,serif;font-weight:bold;font-size:20px}.heart{color:var(--rose);font-size:23px}
+main{max-width:650px;margin:10px auto 50px;padding:0 16px}
+.progress{display:flex;justify-content:center;gap:13px;margin:12px 0 8px}.dot{width:13px;height:13px;border:2px solid #d7aeb8;border-radius:50%}.dot.active{background:var(--rose);border-color:var(--rose)}
+.steptext{text-align:center;color:var(--muted);letter-spacing:3px;font-size:12px;margin-bottom:22px}
+.panel{background:#fff;border-radius:30px;padding:32px 28px;box-shadow:0 15px 45px #a94d6320}
+h1{font-family:Georgia,serif;text-align:center;font-size:clamp(28px,6vw,39px);line-height:1.15;margin:8px 0 30px;color:#651629}
+h2{font-family:Georgia,serif;text-align:center;font-size:27px;margin:8px 0 22px}
+.sub{text-align:center;color:var(--muted);line-height:1.5;margin:-12px 0 25px}
+label{display:block;font-weight:600;margin:18px 0 9px;color:#80505c}
+input[type=text],textarea,select{width:100%;padding:17px 18px;border:1.5px solid var(--line);border-radius:18px;font-size:17px;color:var(--wine);outline:none;background:#fff}
+textarea{min-height:100px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--rose)}
+button{border:0;cursor:pointer;font-size:17px;font-weight:600;border-radius:50px;padding:17px 25px}
+.primary{display:block;width:100%;margin-top:28px;background:linear-gradient(100deg,#c32b49,#a71934);color:white;box-shadow:0 10px 20px #a7193425}
+.secondary{background:#f8e8ec;color:var(--wine);padding:12px 18px}
+.nav{display:flex;gap:12px;margin-top:22px}.nav button{flex:1}.back{background:#f6e9ed;color:#794654}
+.moment{border:1.5px solid var(--line);border-radius:22px;padding:16px;margin:18px 0}
+.moment-title{font-size:13px;letter-spacing:1.5px;color:#9b7880;font-weight:bold;margin-bottom:12px}
+.photo{height:145px;border:2px dashed #dcbac4;border-radius:17px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff7f9;color:#a27d86;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover}.photo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.moment input[type=text]{margin-top:12px;padding:13px}
+.choices{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.choice{border:1px solid var(--line);border-radius:25px;padding:10px 15px;color:#8e6872;background:white;cursor:pointer}.choice.selected{background:#f8e7eb;border-color:#c98a99;color:var(--wine)}
+.center{text-align:center}.final{background:linear-gradient(150deg,#fff,#fff5f7);text-align:center;padding:26px 18px;border-radius:24px}
+.final h2{font-size:34px}.final p{line-height:1.7;color:#80505c}.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}.gallery img{width:100%;height:180px;object-fit:cover;border-radius:15px}.gallery img:first-child{grid-column:span 2;height:230px}
+.small{font-size:12px;color:#a27d86;text-align:center;margin-top:15px}
+.hidden{display:none!important}
+@media(max-width:480px){.panel{padding:25px 18px}.gallery img{height:130px}.gallery img:first-child{height:190px}}
+</style>
+</head>
+<body>
+<header><div class="brand">Our little universe</div><div class="heart">♥ ♥ ♥</div></header>
+<main>
+<div class="progress" id="progress"></div><div class="steptext" id="steptext">STEP 1 OF 6</div>
+<section class="panel" id="wizard">
+<div id="step1">
+<h1>Whose love story<br>are we playing?</h1>
+<label for="their">Their name *</label><input id="their" type="text" value="Ajay (bubu)" placeholder="Their name">
+<label for="mine">Your name *</label><input id="mine" type="text" value="Rohini" placeholder="Your name">
+<button class="primary" onclick="next()">Continue →</button>
+</div>
+<div id="step2" class="hidden">
+<h2>Our unforgettable moments</h2><p class="sub">Add up to three photos and a little caption for each memory.</p>
+<div id="moments"></div><button class="primary" onclick="next()">Continue →</button>
+</div>
+<div id="step3" class="hidden">
+<h2>How did our story begin?</h2><p class="sub">Tell him about the little beginning that became your favourite story.</p>
+<label>Our beginning</label><textarea id="begin" placeholder="The day we met, our first conversation..."></textarea>
+<label>When did it all begin?</label><input type="text" id="when" placeholder="A date, month or just a memory">
+<button class="primary" onclick="next()">Continue →</button>
+</div>
+<div id="step4" class="hidden">
+<h2>What makes us, us?</h2><p class="sub">Choose the little things that feel like your relationship.</p>
+<div class="choices" id="traits">
+<span class="choice">Endless laughter</span><span class="choice">Long talks</span><span class="choice">Cute fights</span><span class="choice">Care & support</span><span class="choice">Silly moments</span><span class="choice">Always together</span>
+</div>
+<label>One thing I love about you</label><textarea id="love" placeholder="I love the way you..."></textarea>
+<button class="primary" onclick="next()">Continue →</button>
+</div>
+<div id="step5" class="hidden">
+<h2>A message from my heart</h2><p class="sub">Write something only he should hear.</p>
+<label>Your special message</label><textarea id="message" style="min-height:170px" placeholder="My dear bubu, ..."></textarea>
+<label>Our next chapter</label><input id="wish" type="text" placeholder="More memories, more laughter, forever...">
+<button class="primary" onclick="next()">Continue →</button>
+</div>
+<div id="step6" class="hidden">
+<h2>One last little detail</h2><p class="sub">Make your surprise feel extra special.</p>
+<label>Choose the title</label><input id="title" type="text" value="To my favourite person ❤️">
+<label>Occasion</label><select id="occasion"><option>Happy New Year 2027</option><option>Just because I love you</option><option>Our anniversary</option><option>Your birthday</option></select>
+<label>Closing words</label><input id="closing" type="text" value="Yours, always — Rohini">
+<button class="primary" onclick="makeStory()">Create our love story ♥</button>
+</div>
+</section>
+<section class="panel hidden" id="result">
+<div class="final"><div style="font-size:32px">♥</div><h2 id="outTitle"></h2><p id="outNames" style="font-size:20px;font-weight:bold"></p><div class="gallery" id="outGallery"></div><h2>Our story</h2><p id="outBegin"></p><p id="outLove"></p><p id="outMessage"></p><p id="outWish"></p><h2 id="outOccasion"></h2><p id="outClosing"></p><div style="font-size:25px">♥ ♥ ♥</div></div>
+<button class="primary" onclick="window.print()">Save / Print this love story</button>
+<button class="secondary" style="width:100%;margin-top:12px" onclick="location.reload()">Start again</button>
+<p class="small">Your photos and text stay in this browser page. To share a link, publish this HTML file using a website hosting service.</p>
+</section>
+</main>
+<script>
+let step=1, photos=[null,null,null];
+const momentDefaults=[["OUR BEST DATE","Our first date"],["A FIRST WE'LL NEVER FORGET","Our first trip"],["A LITTLE MOMENT, A BIG MEMORY","Our favourite memory"]];
+function setupMoments(){document.getElementById('moments').innerHTML=momentDefaults.map((m,i)=>`<div class="moment"><div class="moment-title">${m[0]}</div><div class="photo" id="preview${i}">＋ Add our photo<input type="file" accept="image/*" onchange="loadPhoto(event,${i})"></div><input type="text" id="caption${i}" value="${m[1]}" aria-label="Photo caption"></div>`).join('')}
+function loadPhoto(e,i){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{photos[i]=r.result;document.getElementById('preview'+i).innerHTML=`<img src="${r.result}" alt="Our memory"><input type="file" accept="image/*" onchange="loadPhoto(event,${i})">`};r.readAsDataURL(f)}
+function drawProgress(){document.getElementById('progress').innerHTML=Array.from({length:6},(_,i)=>`<span class="dot ${i<step?'active':''}"></span>`).join('');document.getElementById('steptext').textContent=`STEP ${step} OF 6`;for(let i=1;i<=6;i++)document.getElementById('step'+i).classList.toggle('hidden',i!==step)}
+function next(){if(step===1&&(!document.getElementById('their').value.trim()||!document.getElementById('mine').value.trim())){alert('Please enter both names.');return}step=Math.min(6,step+1);drawProgress()}
+document.querySelectorAll('.choice').forEach(x=>x.addEventListener('click',()=>x.classList.toggle('selected')));
+function makeStory(){let their=document.getElementById('their').value,mine=document.getElementById('mine').value;document.getElementById('outTitle').textContent=document.getElementById('title').value;document.getElementById('outNames').textContent=mine+'  ♥  '+their;document.getElementById('outBegin').textContent=document.getElementById('begin').value||'Every beautiful story has a beginning, and ours will always be special to me.';document.getElementById('outLove').textContent=document.getElementById('love').value;document.getElementById('outMessage').textContent=document.getElementById('message').value;document.getElementById('outWish').textContent=document.getElementById('wish').value;document.getElementById('outOccasion').textContent=document.getElementById('occasion').value;document.getElementById('outClosing').textContent=document.getElementById('closing').value.replace('Rohini',mine);document.getElementById('outGallery').innerHTML=photos.map((p,i)=>p?`<img src="${p}" alt="${document.getElementById('caption'+i).value}">`:'').join('');document.getElementById('wizard').classList.add('hidden');document.getElementById('progress').classList.add('hidden');document.getElementById('steptext').classList.add('hidden');document.getElementById('result').classList.remove('hidden');}
+setupMoments();drawProgress();
+</script>
+</body>
+</html>
